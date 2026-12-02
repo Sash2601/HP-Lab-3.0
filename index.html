@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HP SmartFleet | End-to-end fleet fuel prototype</title>
+
+<style>
+:root{--navy:#102b4e;--blue:#1769aa;--blue2:#eaf3fb;--orange:#f47721;--ink:#172638;--muted:#68788b;--line:#e4eaf0;--bg:#f3f6fa;--green:#16845b;--red:#c83f45;--amber:#ad7418;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.top{background:var(--navy);color:white;padding:13px max(16px,calc((100vw - 1450px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;position:sticky;top:0;z-index:500}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.5px}.logo{width:38px;height:38px;background:var(--orange);border-radius:10px;display:grid;place-items:center;font-size:19px}.brand small{display:block;color:#c7d7e8;font-size:9px;letter-spacing:1.3px}.topright{display:flex;align-items:center;gap:10px}.demo{font-size:10px;color:#ffe1c8;border:1px solid #8d684e;border-radius:30px;padding:5px 9px}.role{background:#0a203a;color:white;border:1px solid #47617d;padding:8px 10px;border-radius:8px}.layout{max-width:1450px;margin:auto;display:grid;grid-template-columns:235px minmax(0,1fr);min-height:calc(100vh - 64px)}aside{background:#fff;border-right:1px solid var(--line);padding:20px 13px}.navlabel{font-size:10px;font-weight:800;color:#8a98a8;letter-spacing:1.1px;margin:12px 10px 7px}.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;padding:10px;border-radius:8px;color:#526275;margin:2px 0;font-weight:650}.navbtn.active,.navbtn:hover{background:var(--blue2);color:var(--blue)}main{padding:23px;min-width:0}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:17px}.eyebrow{font-size:10px;color:var(--orange);font-weight:850;letter-spacing:1.3px}.heading h1{font-size:25px;color:var(--navy);margin:3px 0}.sub{color:var(--muted);font-size:13px}.btn{border:1px solid var(--line);background:white;color:var(--navy);padding:9px 13px;border-radius:8px;font-weight:700}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.orange{background:var(--orange);border-color:var(--orange);color:white}.btn.dark{background:var(--navy);border-color:var(--navy);color:white}.btn.small{font-size:11px;padding:6px 9px}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.grid{display:grid;gap:13px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0;box-shadow:0 2px 8px #16395a08}.klabel{font-size:11px;color:var(--muted);font-weight:700}.kvalue{font-size:25px;font-weight:850;color:var(--navy);margin:4px 0}.kfoot{font-size:10px;color:var(--muted)}.two{grid-template-columns:1.15fr .85fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}.sectionhead h3{font-size:14px;color:var(--navy);margin:0}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.tablewrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th{background:#f7f9fc;color:#718094;text-align:left;font-size:10px;padding:10px}td{padding:10px;border-top:1px solid var(--line)}tr:hover td{background:#fbfdff}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800}.good{background:#e8f6ef;color:#14744d}.warn{background:#fff3dc;color:#96610d}.bad{background:#fdebed;color:#b32e37}.bluepill{background:#e9f2fb;color:#1d5f96}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:11px;font-weight:750;color:#526275}.field input,.field select{width:100%;border:1px solid #dce4ec;border-radius:8px;padding:10px;background:white;color:var(--ink);min-width:0}.field input:focus,.field select:focus{outline:3px solid #1769aa22;border-color:var(--blue)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.notice{padding:11px 13px;border-radius:9px;background:#fff7e9;border:1px solid #f4dfb9;color:#79561b;font-size:11px;margin:12px 0}.success{background:#eaf7f0;border-color:#c9e9d7;color:#176b49}.steps{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.step{padding:7px 10px;border-radius:30px;background:#edf1f5;color:#718094;font-size:10px;font-weight:800}.step.active{background:var(--blue2);color:var(--blue)}.step.done{background:#e8f6ef;color:#14744d}.tagpreview{border:1px dashed #b9c8d7;border-radius:12px;padding:18px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:#fbfdff}.qr{width:140px;height:140px;display:grid;place-items:center;background:white;border:1px solid var(--line);border-radius:9px;padding:8px}.qr img{max-width:100%;max-height:100%}.scanbox{border:2px dashed #b7c9d9;border-radius:12px;padding:20px;text-align:center;background:#fbfdff}.scanbox video{max-width:100%;border-radius:9px}.scanicon{font-size:38px}.metricbar{height:8px;background:#edf1f5;border-radius:9px;overflow:hidden}.metricbar span{height:100%;display:block;background:var(--blue)}#map{height:430px;border-radius:11px;position:relative;overflow:hidden;background:#eef3e9;border:1px solid #d8e2d3}.schematic-map{width:100%;height:100%;display:block}.map-pin{cursor:pointer}.map-pin circle{stroke:#fff;stroke-width:3}.map-pin text{font:700 12px system-ui;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}.map-legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;font-size:11px;color:var(--muted)}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.map-detail{padding:11px 13px;background:#f7f9fc;border:1px solid var(--line);border-radius:9px;margin-top:10px;font-size:12px}.maptools select{padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}.maptools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}.modalback{display:none;position:fixed;inset:0;background:#091a2dbb;z-index:1000;padding:15px;overflow:auto}.modalback.show{display:grid;place-items:center}.modal{width:min(680px,100%);background:white;border-radius:15px;padding:20px;max-height:94vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.modalhead h2{font-size:19px;color:var(--navy);margin:0}.close{border:0;background:#f0f3f7;border-radius:50%;width:32px;height:32px;font-size:18px}.toast{position:fixed;right:18px;bottom:18px;background:#102b4e;color:white;padding:12px 16px;border-radius:10px;box-shadow:0 5px 25px #0003;z-index:1500;display:none;max-width:min(90vw,380px)}.toast.show{display:block}.hide{display:none!important}.activity{display:grid;gap:9px}.activityitem{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:12px}.vehiclecard{display:flex;justify-content:space-between;align-items:center;gap:10px}.vehicleicon{width:38px;height:38px;background:var(--blue2);color:var(--blue);border-radius:10px;display:grid;place-items:center;font-size:18px}.footnote{font-size:10px;color:var(--muted);margin-top:14px}
+@media(max-width:950px){.layout{grid-template-columns:190px minmax(0,1fr)}main{padding:17px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:1fr}}
+@media(max-width:650px){.top{align-items:flex-start;flex-direction:column;padding:10px 13px}.topright{width:100%;justify-content:space-between;flex-wrap:wrap}.layout{display:block}aside{position:sticky;top:83px;z-index:300;border-right:0;border-bottom:1px solid var(--line);padding:7px;overflow:auto;display:flex;gap:4px;white-space:nowrap}aside .navlabel{display:none}.navbtn{width:auto;flex:none;padding:8px 10px;font-size:11px}.navbtn span:first-child{display:none}main{padding:14px 11px 28px}.heading{flex-direction:column}.heading h1{font-size:21px}.kpis{gap:8px}.kvalue{font-size:21px}.card{padding:12px}.formgrid{grid-template-columns:1fr}.steps{gap:5px}.step{font-size:9px;padding:6px 8px}#map{height:320px}.actions{width:100%}.actions .btn{flex:1}}
+
+canvas{display:block;width:100%;max-width:100%;height:210px}
+.chart-empty{height:180px;display:grid;place-items:center;color:var(--muted);font-size:12px}
+.kpi-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.kpi-line b{color:var(--navy)}
+@media(max-width:650px){canvas{height:190px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">HP</div><div>HP SMARTFLEET<small>POWER RETAIL · FLEET MANAGEMENT EXPERIENCE</small></div></div>
+ <div class="topright"><span class="demo">INTERACTIVE CONCEPT · SAMPLE DATA</span><select class="role" id="roleSelect" onchange="switchRole(this.value)"><option value="operator">Fleet operator workspace</option><option value="company">HPCL company workspace</option></select></div>
+</header>
+<div class="layout">
+<aside>
+ <div class="navlabel">WORKSPACE</div>
+ <button class="navbtn active" data-page="overview" onclick="go('overview')"><span>▦</span> Overview</button>
+ <button class="navbtn" data-page="vehicles" onclick="go('vehicles')"><span>🚚</span> Vehicles & tags</button>
+ <button class="navbtn" data-page="refuel" onclick="go('refuel')"><span>⛽</span> Scan & refuel</button>
+ <button class="navbtn" data-page="transactions" onclick="go('transactions')"><span>▤</span> Transactions</button>
+ <button class="navbtn" data-page="insights" onclick="go('insights')"><span>◷</span> Fuel insights</button>
+ <button class="navbtn" data-page="mapview" onclick="go('mapview')"><span>⌖</span> Live map & outlets</button>
+ <div class="navlabel">ADMINISTRATION</div>
+ <button class="navbtn" data-page="drivers" onclick="go('drivers')"><span>♙</span> Drivers & controls</button>
+ <button class="navbtn companyonly hide" data-page="network" onclick="go('network')"><span>▥</span> Network overview</button>
+</aside>
+<main>
+<section class="page active" id="page-overview">
+ <div class="heading"><div><div class="eyebrow">FLEET CONTROL CENTRE</div><h1 id="welcome">Good evening, Fleet Manager</h1><div class="sub">A single place to register vehicles, manage QR tags and monitor every refuelling event.</div></div><div class="row"><button class="btn" onclick="go('vehicles')">＋ Add vehicle</button><button class="btn primary" onclick="go('refuel')">Scan a tag</button></div></div>
+ <div class="grid kpis" id="kpis"></div>
+ <div class="grid two" style="margin-bottom:13px">
+  <div class="card"><div class="sectionhead"><h3>Fuel spend trend</h3><span class="tiny">Daily totals · recorded demo transactions</span></div><canvas id="overviewTrend" height="190" aria-label="Fuel spend trend chart"></canvas></div>
+  <div class="card"><div class="sectionhead"><h3>Fuel mix</h3><span class="tiny">Volume by fuel type</span></div><canvas id="fuelMix" height="190" aria-label="Fuel mix chart"></canvas><div id="fuelMixLegend" class="map-legend"></div></div>
+ </div>
+ <div class="grid two">
+  <div class="card"><div class="sectionhead"><h3>Recent fuel activity</h3><button class="btn small" onclick="go('transactions')">View all</button></div><div class="tablewrap"><table><thead><tr><th>TIME</th><th>VEHICLE</th><th>OUTLET</th><th>FUEL</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+  <div class="card"><div class="sectionhead"><h3>Action centre</h3><span class="tiny">Live from prototype data</span></div><div class="activity" id="actionCentre"></div></div>
+ </div>
+ <div class="grid two" style="margin-top:13px">
+  <div class="card"><div class="sectionhead"><h3>Fleet snapshot</h3><button class="btn small" onclick="go('vehicles')">Manage fleet</button></div><div id="fleetSnapshot"></div></div>
+  <div class="card"><div class="sectionhead"><h3>Quick start guide</h3><span class="pill bluepill">4 steps</span></div><div class="activity"><div class="activityitem"><span>01 · Register fleet and operator profile</span><b>→</b></div><div class="activityitem"><span>02 · Add vehicles and generate unique QR tags</span><b>→</b></div><div class="activityitem"><span>03 · Scan tag and verify driver PIN</span><b>→</b></div><div class="activityitem"><span>04 · Record fuel and review dashboard insights</span><b>✓</b></div></div><p class="tiny">This prototype stores demo entries in this browser only. It is not connected to HPCL systems or payment terminals.</p></div>
+ </div>
+</section>
+<section class="page" id="page-vehicles">
+ <div class="heading"><div><div class="eyebrow">FLEET REGISTRATION</div><h1>Vehicles & QR tags</h1><div class="sub">Register each vehicle, assign a driver and create a printable vehicle identity tag.</div></div><button class="btn primary" onclick="openAddVehicle()">＋ Register vehicle</button></div>
+ <div class="notice">Pilot recommendation: start with printed QR tags. Each tag identifies a registered vehicle; driver PIN verification adds a second check before a refuelling record is created.</div>
+ <div class="card"><div class="sectionhead"><h3>Registered vehicles</h3><span class="tiny" id="vehicleCount"></span></div><div class="tablewrap"><table><thead><tr><th>VEHICLE</th><th>REGISTRATION</th><th>TYPE</th><th>FUEL</th><th>ASSIGNED DRIVER</th><th>TAG ID</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="vehicleRows"></tbody></table></div><div id="vehicleEmpty" class="empty hide">No vehicles registered yet. Add your first vehicle to create its QR tag.</div></div>
+</section>
+<section class="page" id="page-refuel">
+ <div class="heading"><div><div class="eyebrow">REFUELLING WORKFLOW</div><h1>Scan vehicle tag & record fuel</h1><div class="sub">Follow the same flow a driver would use at a participating fuel station.</div></div><span class="pill good">Demo workflow</span></div>
+ <div class="steps" id="refuelSteps"><span class="step active">1 · Scan tag</span><span class="step">2 · Verify driver</span><span class="step">3 · Fuel details</span><span class="step">4 · Confirmation</span></div>
+ <div class="grid two">
+  <div class="card">
+   <div id="scanStage">
+    <div class="sectionhead"><h3>Step 1 — Identify vehicle</h3><span class="tiny">QR scan or manual selection</span></div>
+    <div class="scanbox"><div class="scanicon">▦</div><h3>Scan the vehicle QR tag</h3><p class="tiny">Camera scanning needs HTTPS or localhost. If camera scanning is unavailable, upload a photo of the QR or choose the vehicle manually.</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="startCamera()">Open camera scanner</button><button class="btn" onclick="stopCamera()">Stop camera</button></div><div id="reader" style="margin:12px auto;max-width:420px"></div><div class="row" style="justify-content:center;margin-top:8px"><label class="btn" for="qrImageUpload">Scan QR from image</label><input id="qrImageUpload" type="file" accept="image/*" capture="environment" class="hide" onchange="scanQrImage(event)"></div><p class="tiny">Tip: use bright light, keep the full QR inside the frame, and avoid glare.</p></div>
+    <div class="field"><label>Or choose vehicle (prototype fallback)</label><select id="manualVehicle"></select></div>
+    <button class="btn primary" style="width:100%" onclick="manualScan()">Continue with selected vehicle</button>
+   </div>
+   <div id="verifyStage" class="hide">
+    <div class="sectionhead"><h3>Step 2 — Verify driver</h3><span class="pill bluepill">Vehicle identified</span></div><div id="selectedVehicleInfo" class="notice success"></div>
+    <div class="field"><label>Assigned / registered driver</label><select id="driverSelect"></select></div>
+    <div class="field"><label>Driver PIN (demo PIN shown in driver profile)</label><input id="driverPin" inputmode="numeric" maxlength="6" placeholder="Enter 4-digit PIN"></div>
+    <div class="row"><button class="btn" onclick="resetRefuel()">Back</button><button class="btn primary" onclick="verifyDriver()">Verify & continue</button></div>
+   </div>
+   <div id="fuelStage" class="hide">
+    <div class="sectionhead"><h3>Step 3 — Enter refuelling details</h3><span class="pill good">Driver verified</span></div>
+    <div class="formgrid">
+     <div class="field"><label>Fuel type</label><select id="fuelType"><option>Diesel</option><option>Petrol</option><option>CNG</option></select></div>
+     <div class="field"><label>Quantity (litres)</label><input id="litres" type="number" min="0.1" step="0.1" placeholder="e.g. 80"></div>
+     <div class="field"><label>Rate per litre (₹)</label><input id="rate" type="number" min="1" step=".01" value="93.2"></div>
+     <div class="field"><label>Odometer reading (km)</label><input id="odometer" type="number" min="0" placeholder="Current odometer"></div>
+     <div class="field"><label>Refuelling completion</label><select id="fillStatus"><option value="unknown">Not confirmed / partial fill</option><option value="full">Full tank confirmed</option></select></div>
+     <div class="field"><label>HPCL outlet</label><select id="outlet"><option>HPCL Kashipur Central</option><option>HPCL Ramnagar Road</option><option>HPCL Rudrapur Highway</option><option>Other participating outlet</option></select></div>
+     <div class="field"><label>Transaction reference (auto)</label><input id="txnRef" readonly></div>
+    </div>
+    <div class="notice">Demo data is manually entered. A live HPCL deployment should receive dispenser/POS-confirmed litres, rate and amount. Fuel-efficiency estimates are shown only when consecutive full-tank refills and increasing odometer readings are available.</div>
+    <div class="row"><button class="btn" onclick="backToVerify()">Back</button><button class="btn primary" onclick="saveFuel()">Save fuel transaction</button></div>
+   </div>
+   <div id="doneStage" class="hide"><div class="notice success"><b>✓ Refuelling record created</b><br>Your transaction has been added to the fleet ledger and dashboard.</div><div id="receipt"></div><div class="row"><button class="btn" onclick="printReceipt()">Print receipt</button><button class="btn primary" onclick="resetRefuel()">Start next transaction</button></div></div>
+  </div>
+  <div class="card"><div class="sectionhead"><h3>How the tag flow works</h3><span class="tiny">Concept architecture</span></div><div class="activity"><div class="activityitem"><span><b>1. QR scan</b><br><span class="tiny">Read unique vehicle tag ID</span></span><span>▦</span></div><div class="activityitem"><span><b>2. Vehicle lookup</b><br><span class="tiny">Fetch registration, fuel type and assigned driver</span></span><span>↗</span></div><div class="activityitem"><span><b>3. Driver verification</b><br><span class="tiny">PIN/OTP checks authorised driver</span></span><span>✓</span></div><div class="activityitem"><span><b>4. Fuel transaction</b><br><span class="tiny">Capture litres, amount, outlet and odometer</span></span><span>₹</span></div><div class="activityitem"><span><b>5. Fleet analytics</b><br><span class="tiny">Update spend, efficiency and exception alerts</span></span><span>▥</span></div></div><div class="notice">A QR tag alone cannot prove fuel entered the tagged vehicle. Production deployment should integrate with outlet POS/dispenser controls and HPCL's approved fleet platform.</div></div>
+ </div>
+</section>
+<section class="page" id="page-transactions">
+ <div class="heading"><div><div class="eyebrow">DIGITAL FUEL LEDGER</div><h1>Transactions</h1><div class="sub">Vehicle-wise record of refuelling events, amounts, outlets and driver verification.</div></div><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div>
+ <div class="grid kpis" id="txnKpis"></div><div class="card"><div class="row" style="margin-bottom:12px"><input id="txnSearch" placeholder="Search vehicle, driver, outlet or reference…" oninput="renderTransactions()" style="padding:9px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:180px"><select id="txnFilter" onchange="renderTransactions()" style="padding:9px;border:1px solid var(--line);border-radius:8px"><option value="all">All fuel types</option><option>Diesel</option><option>Petrol</option><option>CNG</option></select></div><div class="tablewrap"><table><thead><tr><th>DATE / TIME</th><th>REFERENCE</th><th>VEHICLE</th><th>DRIVER</th><th>OUTLET</th><th>FUEL</th><th>LITRES</th><th>RATE</th><th>AMOUNT</th><th>ODOMETER</th><th>VERIFY</th></tr></thead><tbody id="txnRows"></tbody></table></div><div id="txnEmpty" class="empty hide">No transactions yet. Complete a tag scan and fuel entry to see the ledger.</div></div>
+</section>
+<section class="page" id="page-insights">
+ <div class="heading"><div><div class="eyebrow">FLEET PERFORMANCE</div><h1>Fuel insights & alerts</h1><div class="sub">Understand fuel expenditure, vehicle consumption and unusual transaction patterns.</div></div><button class="btn" onclick="go('transactions')">Review transactions</button></div>
+ <div class="grid kpis" id="insightKpis"></div>
+ <div class="grid two" style="margin-bottom:13px">
+  <div class="card"><div class="sectionhead"><h3>Vehicle-wise fuel expenditure</h3><span class="tiny">₹ by registration</span></div><canvas id="vehicleSpendChart" height="220"></canvas></div>
+  <div class="card"><div class="sectionhead"><h3>Operational KPI scorecard</h3><span class="tiny">Calculated from available fields</span></div><div id="kpiScorecard" class="activity"></div></div>
+ </div>
+ <div class="grid two"><div class="card"><div class="sectionhead"><h3>Vehicle-wise fuel spend</h3><span class="tiny">Based on recorded transactions</span></div><div id="spendBars"></div></div><div class="card"><div class="sectionhead"><h3>Exception monitoring</h3><span class="tiny">Rule-based prototype alerts</span></div><div id="alerts"></div></div></div>
+ <div class="card" style="margin-top:13px"><div class="sectionhead"><h3>Data quality & KPI definitions</h3><span class="tiny">What this prototype can and cannot measure</span></div><div id="dataQuality" class="activity"></div></div>
+ <div class="card" style="margin-top:13px"><div class="sectionhead"><h3>Efficiency tracking</h3><span class="tiny">Requires verified odometer readings</span></div><div class="tablewrap"><table><thead><tr><th>VEHICLE</th><th>LAST ODOMETER</th><th>FUEL RECORDED</th><th>SPEND</th><th>EFFICIENCY STATUS</th></tr></thead><tbody id="efficiencyRows"></tbody></table></div></div>
+</section>
+<section class="page" id="page-mapview">
+ <div class="heading"><div><div class="eyebrow">LOCATION INTELLIGENCE</div><h1>Live map & HPCL outlets</h1><div class="sub">Explore a built-in Kashipur-area schematic and select an outlet without requiring map tiles, GPS access or location permission.</div></div></div>
+ <div class="card"><div class="maptools"><button class="btn primary" onclick="showDemoMap()">⌖ Reset map view</button><select id="outletJump" onchange="focusOutlet(this.value)"><option value="">Find an outlet on map…</option><option value="0">Kashipur Central (demo)</option><option value="1">Ramnagar Road (demo)</option><option value="2">Rudrapur Highway (demo)</option></select></div><div id="map"><svg class="schematic-map" viewBox="0 0 900 430" role="img" aria-label="Illustrative schematic map of Kashipur area with sample fuel outlet markers"><defs><pattern id="blocks" width="95" height="76" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="75" height="48" rx="7" fill="#dce8d4" stroke="#c5d5bd"/><path d="M13 17h58M13 28h35" stroke="#c4d3bd" stroke-width="3"/></pattern></defs><rect width="900" height="430" fill="#edf3e8"/><rect width="900" height="430" fill="url(#blocks)" opacity=".8"/><path d="M-20 325 C150 285 210 360 360 300 S620 240 930 285" fill="none" stroke="#b7d9e8" stroke-width="30"/><path d="M-20 325 C150 285 210 360 360 300 S620 240 930 285" fill="none" stroke="#d5eaf1" stroke-width="19"/><g fill="none" stroke="#fff" stroke-width="22"><path d="M-20 205 L930 205"/><path d="M430 -20 L430 460"/><path d="M80 430 L720 -20"/><path d="M-20 90 L920 370"/></g><g fill="none" stroke="#d4b98d" stroke-width="2"><path d="M-20 205 L930 205"/><path d="M430 -20 L430 460"/><path d="M80 430 L720 -20"/><path d="M-20 90 L920 370"/></g><g fill="#64745f" font-family="system-ui" font-size="15" font-weight="700"><text x="35" y="42">KASHIPUR AREA</text><text x="55" y="185" font-size="12">Ramnagar Road</text><text x="455" y="38" font-size="12">Main town corridor</text><text x="690" y="390" font-size="12">Industrial / highway side</text><text x="55" y="390" font-size="11" font-weight="500">Schematic roads · not to scale</text></g><g class="map-pin" onclick="selectOutlet(0)" transform="translate(365 170)" role="button" aria-label="Select Kashipur Central sample outlet"><circle r="17" fill="#e87522"/><text y="1">1</text><text x="0" y="34" fill="#243447" style="font-size:12px;stroke:#fff;stroke-width:3px;paint-order:stroke">Kashipur Central</text></g><g class="map-pin" onclick="selectOutlet(1)" transform="translate(170 112)" role="button" aria-label="Select Ramnagar Road sample outlet"><circle r="17" fill="#1769aa"/><text y="1">2</text><text x="0" y="34" fill="#243447" style="font-size:12px;stroke:#fff;stroke-width:3px;paint-order:stroke">Ramnagar Road</text></g><g class="map-pin" onclick="selectOutlet(2)" transform="translate(720 270)" role="button" aria-label="Select Rudrapur Highway sample outlet"><circle r="17" fill="#1769aa"/><text y="1">3</text><text x="0" y="34" fill="#243447" style="font-size:12px;stroke:#fff;stroke-width:3px;paint-order:stroke">Rudrapur Highway</text></g></svg></div><div class="map-legend"><span><i class="legend-dot" style="background:#e87522"></i>Demo outlet 1</span><span><i class="legend-dot" style="background:#1769aa"></i>Demo outlets 2–3</span><span>Roads and positions are illustrative only</span></div><div class="map-detail" id="mapDetail"><b>Choose a numbered marker</b><br><span class="tiny">Select a pin or use the outlet dropdown to view its details.</span></div><div class="footnote" id="mapStatus">Built-in schematic map: works without external map services or device location permission. For actual navigation, use the directions link after selecting an outlet.</div></div>
+ <div class="grid two" style="margin-top:13px"><div class="card"><div class="sectionhead"><h3>Outlet directory</h3><span class="tiny">Demo entries</span></div><div class="activity" id="outletList"></div></div><div class="card"><div class="sectionhead"><h3>How to make this live</h3></div><p class="tiny">This prototype uses a built-in schematic instead of external map tiles, so it loads without GPS or map permissions. The three outlet markers are illustrative, not verified HPCL locations. For production, connect HPCL's approved outlet directory and coordinates; a directions link can then open the selected verified location in a navigation app.</p></div></div>
+</section>
+<section class="page" id="page-drivers">
+ <div class="heading"><div><div class="eyebrow">PEOPLE & CONTROLS</div><h1>Drivers & spending controls</h1><div class="sub">Manage authorised drivers, PINs and vehicle-level fuel limits.</div></div><button class="btn primary" onclick="openAddDriver()">＋ Add driver</button></div>
+ <div class="grid two"><div class="card"><div class="sectionhead"><h3>Authorised drivers</h3><span class="tiny">PINs are demo-only</span></div><div class="tablewrap"><table><thead><tr><th>DRIVER</th><th>PHONE</th><th>ASSIGNED VEHICLE</th><th>DEMO PIN</th><th>STATUS</th></tr></thead><tbody id="driverRows"></tbody></table></div></div><div class="card"><div class="sectionhead"><h3>Vehicle spending limits</h3><span class="tiny">Per transaction</span></div><div id="limitRows"></div><p class="tiny">A production limit must be enforced by HPCL's authorised transaction system, not only displayed in a dashboard.</p></div></div>
+</section>
+<section class="page" id="page-network">
+ <div class="heading"><div><div class="eyebrow">HPCL ADMIN CONCEPT</div><h1>Network overview</h1><div class="sub">Illustrative company-level view across registered fleet operators and outlets.</div></div></div><div class="grid kpis" id="networkKpis"></div><div class="grid two"><div class="card"><h3>Operator accounts</h3><div class="tablewrap"><table><thead><tr><th>OPERATOR</th><th>VEHICLES</th><th>FUEL SPEND</th><th>ACTIVE TAGS</th></tr></thead><tbody id="operatorRows"></tbody></table></div></div><div class="card"><h3>Network controls</h3><div class="activity"><div class="activityitem"><span>Tag activation and duplicate checks</span><b class="pill good">Enabled</b></div><div class="activityitem"><span>Driver verification audit</span><b class="pill good">Enabled</b></div><div class="activityitem"><span>Outlet POS integration</span><b class="pill warn">Required</b></div><div class="activityitem"><span>HPCL fleet platform integration</span><b class="pill warn">Required</b></div></div></div></div>
+</section>
+</main></div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Register vehicle</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+// ---------- Decision-grade prototype analytics (no chart service dependency) ----------
+function sumBy(items,key,val){return items.reduce((a,x)=>{let k=key(x);a[k]=(a[k]||0)+val(x);return a},{})}
+function fmtDate(t){let d=new Date(String(t.time).replace(' ','T'));return isNaN(d)?'Unknown':d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}
+function drawBars(id,labels,values,opts={}){
+ const c=document.getElementById(id);if(!c)return;const ctx=c.getContext('2d'),w=c.clientWidth||520,h=Number(c.getAttribute('height'))||200,dpr=window.devicePixelRatio||1;
+ c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ if(!values.length||values.every(v=>!v)){ctx.fillStyle='#718094';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('No recorded data yet',w/2,h/2);return}
+ const left=opts.horizontal?92:38,right=12,top=18,bottom=opts.horizontal?24:48,plotW=w-left-right,plotH=h-top-bottom,max=Math.max(1,...values)*1.12;
+ ctx.strokeStyle='#e7edf3';ctx.lineWidth=1;ctx.fillStyle='#718094';ctx.font='10px system-ui';
+ for(let i=0;i<=4;i++){let y=top+plotH*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.textAlign='right';ctx.fillText(opts.money?'₹'+Math.round(max*(1-i/4)/1000)+'k':(max*(1-i/4)).toFixed(0),left-7,y+3)}
+ if(opts.horizontal){let step=plotH/labels.length;labels.forEach((lab,i)=>{let y=top+i*step+step*.18,bw=values[i]/max*plotW;ctx.fillStyle='#1769aa';ctx.fillRect(left,y,bw,step*.58);ctx.fillStyle='#42546a';ctx.textAlign='right';ctx.fillText(lab,left-7,y+step*.42);ctx.textAlign='left';ctx.fillText(opts.money?'₹'+Math.round(values[i]).toLocaleString('en-IN'):values[i].toFixed(1),Math.min(w-right-40,left+bw+5),y+step*.42)})}
+ else{let step=plotW/labels.length,bw=Math.min(38,step*.55);labels.forEach((lab,i)=>{let bh=values[i]/max*plotH,x=left+i*step+(step-bw)/2,y=top+plotH-bh;ctx.fillStyle='#1769aa';ctx.fillRect(x,y,bw,bh);ctx.fillStyle='#53657a';ctx.textAlign='center';ctx.fillText(lab,x+bw/2,h-24);ctx.fillStyle='#102b4e';ctx.font='9px system-ui';ctx.fillText(opts.money?'₹'+Math.round(values[i]/1000)+'k':values[i].toFixed(0),x+bw/2,Math.max(10,y-5));ctx.font='10px system-ui'})}
+}
+function drawDonut(id,labels,values){
+ const c=document.getElementById(id);if(!c)return;const ctx=c.getContext('2d'),w=c.clientWidth||400,h=Number(c.getAttribute('height'))||190,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const total=values.reduce((a,b)=>a+b,0);if(!total){ctx.fillStyle='#718094';ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillText('No fuel volume recorded',w/2,h/2);return}
+ const colors=['#1769aa','#f47721','#16845b','#8b72bd'];let x=Math.min(w*.34,115),y=h/2,r=Math.min(66,h*.34),a=-Math.PI/2;
+ values.forEach((v,i)=>{let b=a+v/total*Math.PI*2;ctx.beginPath();ctx.arc(x,y,r,a,b);ctx.arc(x,y,r*.62,b,a,true);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();a=b});
+ ctx.fillStyle='#102b4e';ctx.textAlign='center';ctx.font='bold 15px system-ui';ctx.fillText(total.toFixed(0)+' L',x,y+5);
+ const leg=document.getElementById('fuelMixLegend');if(leg)leg.innerHTML=labels.map((l,i)=>`<span><i class="legend-dot" style="background:${colors[i%colors.length]}"></i>${l}: ${values[i].toFixed(1)} L</span>`).join('');
+}
+function efficiencyFor(v){
+ const ts=data.txns.filter(t=>t.vehicle===v.reg&&t.fillStatus==='full'&&Number(t.odo)>0).sort((a,b)=>Number(a.odo)-Number(b.odo));
+ if(ts.length<2)return null;let a=ts[ts.length-2],b=ts[ts.length-1],km=Number(b.odo)-Number(a.odo),litres=Number(b.litres);
+ if(km<=0||litres<=0)return null;return {kmpl:km/litres,km,litres};
+}
+function renderCharts(){
+ const tx=data.txns||[],daily=sumBy(tx,t=>fmtDate(t),t=>Number(t.amount)||0),entries=Object.entries(daily).slice(-7);
+ drawBars('overviewTrend',entries.map(x=>x[0]),entries.map(x=>x[1]),{money:true});
+ const fuels=['Diesel','Petrol','CNG'];drawDonut('fuelMix',fuels,fuels.map(f=>tx.filter(t=>t.fuel===f).reduce((s,t)=>s+Number(t.litres||0),0)));
+ const spends=data.vehicles.map(v=>({reg:v.reg,spend:tx.filter(t=>t.vehicle===v.reg).reduce((s,t)=>s+Number(t.amount||0),0)})).sort((a,b)=>b.spend-a.spend).slice(0,7);
+ drawBars('vehicleSpendChart',spends.map(x=>x.reg),spends.map(x=>x.spend),{horizontal:true,money:true});
+ const totalSpend=tx.reduce((s,t)=>s+Number(t.amount||0),0),totalLitres=tx.reduce((s,t)=>s+Number(t.litres||0),0),active=new Set(tx.map(t=>t.vehicle)).size;
+ const avgTxn=tx.length?totalSpend/tx.length:0,avgFill=tx.length?totalLitres/tx.length:0,tagged=data.vehicles.filter(v=>v.tag).length;
+ const eff=data.vehicles.map(v=>efficiencyFor(v)).filter(Boolean),quality=tx.length?tx.filter(t=>t.verified&&t.odo&&t.litres>0&&t.amount>0).length/tx.length*100:0;
+ const sc=document.getElementById('kpiScorecard');if(sc)sc.innerHTML=[
+ ['Fleet activation',data.vehicles.length?Math.round(active/data.vehicles.length*100)+'%':'—','Vehicles with ≥1 transaction'],
+ ['Average transaction',money(avgTxn),'Total spend ÷ transactions'],
+ ['Average refill',avgFill.toFixed(1)+' L','Fuel volume ÷ transactions'],
+ ['Tagged vehicles',tagged+'/'+data.vehicles.length,'Vehicles with QR identifier'],
+ ['Verified records',quality.toFixed(0)+'%','PIN-verified records with key fields'],
+ ['Measured efficiency',eff.length+'/'+data.vehicles.length,'Only consecutive full-tank records']
+ ].map(x=>`<div class="kpi-line"><span><b>${x[0]}</b><br><span class="tiny">${x[2]}</span></span><b>${x[1]}</b></div>`).join('');
+ const dq=document.getElementById('dataQuality');if(dq)dq.innerHTML=[
+ ['Transaction records',tx.length+' captured'],
+ ['Driver verification',tx.filter(t=>t.verified).length+'/'+tx.length+' marked verified'],
+ ['Odometer coverage',tx.filter(t=>Number(t.odo)>0).length+'/'+tx.length+' with reading'],
+ ['Full-tank readings',tx.filter(t=>t.fillStatus==='full').length+'/'+tx.length+' marked full'],
+ ['Outlet data','Manually selected demo outlet'],
+ ['Integration status','POS / dispenser confirmation pending']
+ ].map(x=>`<div class="kpi-line"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+}
+const oldRenderAll=renderAll;
+renderAll=function(){oldRenderAll();renderCharts()};
+const oldSaveFuel=saveFuel;
+saveFuel=function(){
+ const odo=Number(document.getElementById('odometer').value);
+ if(currentVehicle){let prior=data.txns.filter(t=>t.vehicle===currentVehicle.reg).reduce((m,t)=>Math.max(m,Number(t.odo)||0),0);if(prior&&odo<prior){toast('Odometer must not be lower than the last recorded reading for this vehicle.');return}}
+ oldSaveFuel();
+ if(currentTxn){currentTxn.fillStatus=document.getElementById('fillStatus')?.value||'unknown';persist();renderAll()}
+};
+const oldVerifyDriver=verifyDriver;
+verifyDriver=function(){
+ const chosen=data.drivers.find(d=>d.id===document.getElementById('driverSelect').value);
+ if(currentVehicle?.driver&&chosen?.id!==currentVehicle.driver){toast('Select the driver assigned to this vehicle.');return}
+ oldVerifyDriver();
+};
+
+const baseRenderInsights=renderInsights;
+renderInsights=function(){
+ baseRenderInsights();
+ const rows=document.getElementById('efficiencyRows');
+ if(rows)rows.innerHTML=data.vehicles.map(v=>{
+  const ts=data.txns.filter(t=>t.vehicle===v.reg),last=ts.slice().sort((a,b)=>Number(a.odo)-Number(b.odo)).pop(),eff=efficiencyFor(v);
+  return `<tr><td><b>${v.reg}</b></td><td>${last&&Number(last.odo)>0?Number(last.odo).toLocaleString('en-IN')+' km':'—'}</td><td>${ts.reduce((s,t)=>s+Number(t.litres||0),0).toFixed(1)} L</td><td>${money(ts.reduce((s,t)=>s+Number(t.amount||0),0))}</td><td>${eff?`<span class="pill good">${eff.kmpl.toFixed(2)} km/L*</span>`:'<span class="pill warn">Insufficient full-tank data</span>'}</td></tr>`
+ }).join('');
+};
+
+window.addEventListener('resize',()=>{clearTimeout(window._chartResize);window._chartResize=setTimeout(renderCharts,160)});
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+const KEY='hpSmartFleetPrototype_v2';
+const seed={
+ operator:{name:'Northstar Logistics',contact:'Fleet Manager',phone:'9876543210'},
+ drivers:[{id:'D001',name:'Ramesh Kumar',phone:'9876500011',pin:'1234',vehicle:'UK18AB1234'},{id:'D002',name:'Suresh Singh',phone:'9876500022',pin:'2468',vehicle:'UK18CD5678'},{id:'D003',name:'Amit Rawat',phone:'9876500033',pin:'1357',vehicle:'UK18EF9012'}],
+ vehicles:[
+ {id:'V001',reg:'UK18AB1234',type:'Heavy truck',fuel:'Diesel',driver:'D001',tag:'HPF-8A21C',limit:18000,status:'Active'},
+ {id:'V002',reg:'UK18CD5678',type:'Light commercial',fuel:'Diesel',driver:'D002',tag:'HPF-7B32D',limit:12000,status:'Active'},
+ {id:'V003',reg:'UK18EF9012',type:'Bus',fuel:'Diesel',driver:'D003',tag:'HPF-6C43E',limit:15000,status:'Active'}],
+ txns:[
+ {ref:'HP-20261202-1001',time:'2026-12-02 09:25',vehicle:'UK18AB1234',driver:'Ramesh Kumar',outlet:'HPCL Kashipur Central',fuel:'Diesel',litres:82,rate:93.2,amount:7642.4,odo:82450,verified:true},
+ {ref:'HP-20261201-0988',time:'2026-12-01 16:40',vehicle:'UK18CD5678',driver:'Suresh Singh',outlet:'HPCL Ramnagar Road',fuel:'Diesel',litres:65,rate:93.2,amount:6058,odo:63120,verified:true},
+ {ref:'HP-20261130-0972',time:'2026-11-30 11:15',vehicle:'UK18EF9012',driver:'Amit Rawat',outlet:'HPCL Kashipur Central',fuel:'Diesel',litres:74,rate:93.2,amount:6896.8,odo:110220,verified:true}]
+};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){data=JSON.parse(JSON.stringify(seed))}
+let currentVehicle=null,currentDriver=null,currentTxn=null;
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0})}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+function driverName(id){return data.drivers.find(d=>d.id===id)?.name||'Unassigned'}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='mapview')setTimeout(initMap,50);renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+function switchRole(role){document.querySelectorAll('.companyonly').forEach(x=>x.classList.toggle('hide',role!=='company'));if(role==='company'){go('network')}else{go('overview')}}
+function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalback').classList.add('show')}
+function closeModal(){document.getElementById('modalback').classList.remove('show')}
+function openAddVehicle(){openModal('Register a vehicle',`<form id="vehicleForm" onsubmit="addVehicle(event)"><div class="formgrid"><div class="field"><label>Vehicle registration number *</label><input name="reg" required placeholder="e.g. UK18GH3456"></div><div class="field"><label>Vehicle type *</label><select name="type"><option>Heavy truck</option><option>Light commercial</option><option>Bus</option><option>Van</option><option>Other</option></select></div><div class="field"><label>Fuel type *</label><select name="fuel"><option>Diesel</option><option>Petrol</option><option>CNG</option></select></div><div class="field"><label>Assign driver</label><select name="driver"><option value="">Unassigned</option>${data.drivers.map(d=>`<option value="${d.id}">${d.name}</option>`).join('')}</select></div><div class="field"><label>Per-transaction spending limit (₹)</label><input name="limit" type="number" min="0" value="15000"></div></div><div class="notice">A unique QR tag ID will be generated after registration. You can print and attach it to the vehicle.</div><button class="btn primary" type="submit">Register & generate QR tag</button></form>`)}
+function addVehicle(e){e.preventDefault();let f=new FormData(e.target),reg=String(f.get('reg')).toUpperCase().replace(/\s/g,'');if(data.vehicles.some(v=>v.reg===reg)){toast('This registration number already exists.');return}let id='V'+String(Date.now()).slice(-6),tag='HPF-'+Math.random().toString(16).slice(2,7).toUpperCase();data.vehicles.push({id,reg,type:f.get('type'),fuel:f.get('fuel'),driver:f.get('driver'),tag,limit:Number(f.get('limit'))||0,status:'Active'});persist();closeModal();renderAll();showTag(tag);toast('Vehicle registered and QR tag generated.')}
+function showTag(tag){openModal('Vehicle QR tag',`<div class="tagpreview"><div class="qr" id="qrCode"></div><div style="flex:1;min-width:180px"><div class="eyebrow">HP SMARTFLEET VEHICLE ID</div><h2 style="margin:4px 0">${tag}</h2><p class="tiny">Attach this tag securely to the registered vehicle. Scan it at the participating outlet to start the refuelling workflow.</p><button class="btn primary" onclick="printTag('${tag}')">Print tag</button></div></div><p class="tiny">QR content: ${tag}. In production, QR should resolve through a secure authenticated HPCL service and should not expose sensitive vehicle or driver data.</p>`);new QRCode(document.getElementById('qrCode'),{text:tag,width:120,height:120});}
+function printTag(tag){let v=data.vehicles.find(x=>x.tag===tag);let w=window.open('','_blank');w.document.write(`<html><body style="font-family:Arial;text-align:center;padding:30px"><h2>HP SMARTFLEET</h2><div id="q"></div><h2>${tag}</h2><p>${v?.reg||''}</p><p>Scan to identify vehicle</p><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>new QRCode(document.getElementById('q'),{text:'${tag}',width:220,height:220})<\/script></body></html>`);w.document.close();setTimeout(()=>w.print(),700)}
+function openAddDriver(){openModal('Add authorised driver',`<form onsubmit="addDriver(event)"><div class="formgrid"><div class="field"><label>Driver name *</label><input name="name" required></div><div class="field"><label>Mobile number *</label><input name="phone" required inputmode="tel"></div><div class="field"><label>4-digit demo PIN *</label><input name="pin" required maxlength="4" pattern="[0-9]{4}"></div><div class="field"><label>Assign vehicle</label><select name="vehicle"><option value="">Unassigned</option>${data.vehicles.map(v=>`<option value="${v.reg}">${v.reg}</option>`).join('')}</select></div></div><button class="btn primary">Add driver</button></form>`)}
+function addDriver(e){e.preventDefault();let f=new FormData(e.target);data.drivers.push({id:'D'+Date.now().toString().slice(-5),name:f.get('name'),phone:f.get('phone'),pin:f.get('pin'),vehicle:f.get('vehicle')});persist();closeModal();renderAll();toast('Driver added.')}
+function renderAll(){renderOverview();renderVehicles();renderDrivers();renderTransactions();renderInsights();renderNetwork();populateVehicleSelect()}
+function renderOverview(){let spend=data.txns.reduce((s,t)=>s+t.amount,0),litres=data.txns.reduce((s,t)=>s+t.litres,0);let vals=[['Registered vehicles',data.vehicles.length,'Vehicle tags in fleet'],['Fuel transactions',data.txns.length,'Recorded refuelling events'],['Fuel volume',litres.toFixed(1)+' L','Across recorded transactions'],['Fuel spend',money(spend),'Recorded transaction value']];document.getElementById('kpis').innerHTML=vals.map(v=>`<div class="card"><div class="klabel">${v[0]}</div><div class="kvalue">${v[1]}</div><div class="kfoot">${v[2]}</div></div>`).join('');document.getElementById('recentRows').innerHTML=data.txns.slice().reverse().slice(0,5).map(t=>`<tr><td>${t.time}</td><td><b>${t.vehicle}</b></td><td>${t.outlet}</td><td>${t.fuel}</td><td>${money(t.amount)}</td><td><span class="pill good">Verified</span></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No transactions recorded.</td></tr>';let unassigned=data.vehicles.filter(v=>!v.driver).length;document.getElementById('actionCentre').innerHTML=`<div class="activityitem"><span><b>${unassigned} vehicle(s) need driver assignment</b><br><span class="tiny">Assign drivers to enable verification</span></span><button class="btn small" onclick="go('vehicles')">Review</button></div><div class="activityitem"><span><b>${data.vehicles.length} QR tags issued</b><br><span class="tiny">Unique vehicle identities</span></span><span class="pill good">Ready</span></div><div class="activityitem"><span><b>Outlet/POS integration</b><br><span class="tiny">Required for live authorisation</span></span><span class="pill warn">Pending</span></div>`;document.getElementById('fleetSnapshot').innerHTML=data.vehicles.slice(0,5).map(v=>`<div class="vehiclecard" style="padding:7px 0;border-bottom:1px solid var(--line)"><div class="row"><div class="vehicleicon">🚚</div><div><b>${v.reg}</b><div class="tiny">${v.type} · ${driverName(v.driver)}</div></div></div><span class="pill good">${v.status}</span></div>`).join('')||'<div class="empty">Add your first vehicle.</div>'}
+function renderVehicles(){document.getElementById('vehicleCount').textContent=data.vehicles.length+' registered';document.getElementById('vehicleEmpty').classList.toggle('hide',data.vehicles.length>0);document.getElementById('vehicleRows').innerHTML=data.vehicles.map(v=>`<tr><td><b>${v.reg}</b></td><td>${v.reg}</td><td>${v.type}</td><td>${v.fuel}</td><td>${driverName(v.driver)}</td><td><span class="pill bluepill">${v.tag}</span></td><td><span class="pill good">${v.status}</span></td><td><button class="btn small" onclick="showTag('${v.tag}')">View / print tag</button></td></tr>`).join('')}
+function populateVehicleSelect(){let s=document.getElementById('manualVehicle');if(s)s.innerHTML=data.vehicles.map(v=>`<option value="${v.tag}">${v.reg} · ${v.type}</option>`).join('')||'<option value="">No registered vehicles</option>'}
+function renderDrivers(){document.getElementById('driverRows').innerHTML=data.drivers.map(d=>`<tr><td><b>${d.name}</b></td><td>${d.phone}</td><td>${d.vehicle||'Unassigned'}</td><td><span class="pill bluepill">${d.pin}</span></td><td><span class="pill good">Active</span></td></tr>`).join('');document.getElementById('limitRows').innerHTML=data.vehicles.map(v=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>${v.reg}</b><span class="tiny">${money(v.limit)}</span></div><input aria-label="Spending limit for ${v.reg}" type="number" min="0" value="${v.limit}" onchange="setLimit('${v.id}',this.value)" style="width:100%;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:7px"></div>`).join('')}
+function setLimit(id,val){let v=data.vehicles.find(x=>x.id===id);if(v){v.limit=Number(val)||0;persist();toast('Spending limit updated.')} }
+function resetRefuel(){stopCamera();currentVehicle=null;currentDriver=null;['scanStage',''].forEach(()=>{});document.getElementById('scanStage').classList.remove('hide');document.getElementById('verifyStage').classList.add('hide');document.getElementById('fuelStage').classList.add('hide');document.getElementById('doneStage').classList.add('hide');setRefuelStep(0)}
+function setRefuelStep(n){document.querySelectorAll('#refuelSteps .step').forEach((x,i)=>{x.classList.toggle('active',i===n);x.classList.toggle('done',i<n)})}
+function manualScan(){let tag=document.getElementById('manualVehicle').value;identifyTag(tag)}
+function identifyTag(tag){let v=data.vehicles.find(x=>x.tag===tag);if(!v){toast('Tag not recognised. Register the vehicle first.');return}currentVehicle=v;stopCamera();document.getElementById('scanStage').classList.add('hide');document.getElementById('verifyStage').classList.remove('hide');document.getElementById('selectedVehicleInfo').innerHTML=`<b>${v.reg}</b> · ${v.type} · ${v.fuel}<br>Tag ID: ${v.tag} · Assigned driver: ${driverName(v.driver)}`;let ds=document.getElementById('driverSelect');ds.innerHTML=data.drivers.map(d=>`<option value="${d.id}" ${d.id===v.driver?'selected':''}>${d.name} · ${d.phone}</option>`).join('');document.getElementById('driverPin').value='';setRefuelStep(1)}
+function verifyDriver(){let d=data.drivers.find(x=>x.id===document.getElementById('driverSelect').value);if(!d){toast('No registered driver available. Add a driver first.');return}if(document.getElementById('driverPin').value!==d.pin){toast('PIN does not match. Please verify driver.');return}currentDriver=d;document.getElementById('verifyStage').classList.add('hide');document.getElementById('fuelStage').classList.remove('hide');document.getElementById('txnRef').value='HP-'+Date.now().toString().slice(-10);document.getElementById('fuelType').value=currentVehicle.fuel;setRefuelStep(2)}
+function backToVerify(){document.getElementById('fuelStage').classList.add('hide');document.getElementById('verifyStage').classList.remove('hide');setRefuelStep(1)}
+function saveFuel(){let litres=Number(document.getElementById('litres').value),rate=Number(document.getElementById('rate').value),odo=Number(document.getElementById('odometer').value);if(!(litres>0&&rate>0&&odo>0)){toast('Enter valid litres, rate and odometer reading.');return}let amount=litres*rate;if(currentVehicle.limit>0&&amount>currentVehicle.limit){if(!confirm('This amount exceeds the vehicle transaction limit of '+money(currentVehicle.limit)+'. Save as an exception for this demo?'))return}let t={ref:document.getElementById('txnRef').value,time:new Date().toLocaleString('en-IN'),vehicle:currentVehicle.reg,driver:currentDriver.name,outlet:document.getElementById('outlet').value,fuel:document.getElementById('fuelType').value,litres,rate,amount,odo,verified:true};data.txns.push(t);persist();currentTxn=t;document.getElementById('fuelStage').classList.add('hide');document.getElementById('doneStage').classList.remove('hide');document.getElementById('receipt').innerHTML=`<div class="tagpreview"><div style="flex:1"><div class="eyebrow">DIGITAL FUEL RECEIPT</div><h2 style="margin:4px 0">${money(amount)}</h2><b>${t.vehicle}</b><p class="tiny">${t.ref}<br>${t.time}<br>${t.driver} · ${t.outlet}<br>${t.fuel} · ${litres} L @ ${money(rate)}/L<br>Odometer: ${odo.toLocaleString('en-IN')} km</p><span class="pill good">Driver PIN verified</span></div></div>`;setRefuelStep(3);renderAll();toast('Transaction saved and dashboards updated.')}
+function printReceipt(){let w=window.open('','_blank');w.document.write(`<h2>HP SMARTFLEET — FUEL RECEIPT</h2><pre>${document.getElementById('receipt').innerText}</pre>`);w.document.close();w.print()}
+
+function scannerHelp(){
+ return `<div class="notice">Camera access requires a secure page (HTTPS or localhost). Opening this HTML directly as a file may block camera access. If needed, use <b>Scan QR from image</b> or the manual vehicle selector.</div>`;
+}
+async function startCamera(){
+ stopCamera();
+ const reader=document.getElementById('reader');
+ if(!window.isSecureContext){reader.innerHTML=scannerHelp();return}
+ if(!navigator.mediaDevices?.getUserMedia){reader.innerHTML=scannerHelp()+'<p class="tiny">This browser does not expose camera access.</p>';return}
+ reader.innerHTML='<p class="tiny">Requesting camera permission…</p>';
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+  const video=document.createElement('video');video.autoplay=true;video.muted=true;video.playsInline=true;video.setAttribute('playsinline','');video.srcObject=stream;
+  reader.innerHTML='';reader.appendChild(video);window.scanStream=stream;await video.play();
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+  let busy=false;let detector=null;
+  if('BarcodeDetector' in window){try{detector=new BarcodeDetector({formats:['qr_code']})}catch(e){detector=null}}
+  window.scanLoop=setInterval(async()=>{
+   if(busy||video.readyState<2||!video.videoWidth)return;busy=true;
+   try{
+    canvas.width=video.videoWidth;canvas.height=video.videoHeight;ctx.drawImage(video,0,0,canvas.width,canvas.height);
+    let raw='';
+    if(detector){const codes=await detector.detect(canvas);if(codes.length)raw=codes[0].rawValue||''}
+    if(!raw&&typeof window.jsQR==='function'){
+      const frame=ctx.getImageData(0,0,canvas.width,canvas.height);
+      const result=window.jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'attemptBoth'});
+      if(result)raw=result.data;
+    }
+    if(raw){clearInterval(window.scanLoop);identifyTag(String(raw).trim())}
+   }catch(e){/* keep scanning; decoder may reject a blurry frame */}
+   finally{busy=false}
+  },350);
+  reader.insertAdjacentHTML('beforeend','<p class="tiny">Scanner active · Hold the QR steady inside the frame. Native scanning with jsQR fallback.</p>');
+ }catch(err){
+  reader.innerHTML=scannerHelp()+`<p class="tiny">Camera could not start: ${err.name==='NotAllowedError'?'permission denied':err.name==='NotFoundError'?'no camera detected':'browser or device restriction'}. Allow camera permission and retry.</p>`;
+ }
+}
+async function scanQrImage(event){
+ const file=event.target.files?.[0];if(!file)return;
+ const reader=document.getElementById('reader');reader.innerHTML='<p class="tiny">Reading QR image…</p>';
+ try{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+   const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+   const scale=Math.min(1,1600/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);ctx.drawImage(img,0,0,c.width,c.height);
+   let result=null;
+   if(typeof window.jsQR==='function'){const d=ctx.getImageData(0,0,c.width,c.height);result=window.jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'})}
+   URL.revokeObjectURL(url);
+   if(result)identifyTag(String(result.data).trim());else reader.innerHTML='<p class="tiny">Could not read QR. Upload a clear, straight-on image with the entire QR visible.</p>';
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reader.innerHTML='<p class="tiny">Could not open that image. Try a PNG or JPG photo.</p>'};
+  img.src=url;
+ }catch(e){reader.innerHTML='<p class="tiny">Image scan is unavailable in this browser.</p>'}
+ event.target.value='';
+}
+function stopCamera(){
+ if(window.scanLoop){clearInterval(window.scanLoop);window.scanLoop=null}
+ if(window.scanStream){window.scanStream.getTracks().forEach(t=>t.stop());window.scanStream=null}
+ let r=document.getElementById('reader');if(r)r.innerHTML='';
+}
+function renderTransactions(){let q=(document.getElementById('txnSearch')?.value||'').toLowerCase(),filter=document.getElementById('txnFilter')?.value||'all',list=data.txns.filter(t=>(filter==='all'||t.fuel===filter)&&[t.vehicle,t.driver,t.outlet,t.ref].join(' ').toLowerCase().includes(q));document.getElementById('txnRows').innerHTML=list.slice().reverse().map(t=>`<tr><td>${t.time}</td><td>${t.ref}</td><td><b>${t.vehicle}</b></td><td>${t.driver}</td><td>${t.outlet}</td><td>${t.fuel}</td><td>${t.litres}</td><td>${money(t.rate)}</td><td><b>${money(t.amount)}</b></td><td>${Number(t.odo).toLocaleString('en-IN')}</td><td><span class="pill good">PIN verified</span></td></tr>`).join('');document.getElementById('txnEmpty').classList.toggle('hide',list.length>0);let spend=list.reduce((s,t)=>s+t.amount,0),lit=list.reduce((s,t)=>s+t.litres,0);document.getElementById('txnKpis').innerHTML=[['Transactions',list.length],['Fuel volume',lit.toFixed(1)+' L'],['Total spend',money(spend)],['Average transaction',money(list.length?spend/list.length:0)]].map(x=>`<div class="card"><div class="klabel">${x[0]}</div><div class="kvalue">${x[1]}</div></div>`).join('')}
+function renderInsights(){let spend=data.txns.reduce((s,t)=>s+t.amount,0),lit=data.txns.reduce((s,t)=>s+t.litres,0);document.getElementById('insightKpis').innerHTML=[['Total fuel spend',money(spend)],['Fuel consumed',lit.toFixed(1)+' L'],['Average rate',money(lit?spend/lit:0)+'/L'],['Active vehicles',data.vehicles.length]].map(x=>`<div class="card"><div class="klabel">${x[0]}</div><div class="kvalue">${x[1]}</div></div>`).join('');let sums=data.vehicles.map(v=>({v,total:data.txns.filter(t=>t.vehicle===v.reg).reduce((s,t)=>s+t.amount,0)})),max=Math.max(1,...sums.map(x=>x.total));document.getElementById('spendBars').innerHTML=sums.map(x=>`<div style="margin:13px 0"><div class="row" style="justify-content:space-between"><b>${x.v.reg}</b><span class="tiny">${money(x.total)}</span></div><div class="metricbar"><span style="width:${x.total/max*100}%"></span></div></div>`).join('')||'<div class="empty">No vehicle data.</div>';let alerts=[];data.vehicles.forEach(v=>{let recent=data.txns.filter(t=>t.vehicle===v.reg).slice(-2);if(recent.length>=2){let diff=new Date(recent[1].time)-new Date(recent[0].time);if(diff>=0&&diff<4*60*60*1000)alerts.push(`${v.reg}: two refuelling records within four hours`)}let over=data.txns.filter(t=>t.vehicle===v.reg&&v.limit>0&&t.amount>v.limit);if(over.length)alerts.push(`${v.reg}: transaction exceeded configured spending limit`)});document.getElementById('alerts').innerHTML=alerts.map(a=>`<div class="notice">${a}</div>`).join('')||'<div class="notice success">No rule-based exceptions detected in the current demo data.</div>';document.getElementById('efficiencyRows').innerHTML=data.vehicles.map(v=>{let ts=data.txns.filter(t=>t.vehicle===v.reg),last=ts[ts.length-1];return `<tr><td><b>${v.reg}</b></td><td>${last?Number(last.odo).toLocaleString('en-IN')+' km':'—'}</td><td>${ts.reduce((s,t)=>s+t.litres,0).toFixed(1)} L</td><td>${money(ts.reduce((s,t)=>s+t.amount,0))}</td><td><span class="pill warn">Need 2+ verified odometer events</span></td></tr>`}).join('')}
+function renderNetwork(){let spend=data.txns.reduce((s,t)=>s+t.amount,0);document.getElementById('networkKpis').innerHTML=[['Fleet operators','1'],['Registered vehicles',data.vehicles.length],['Transactions',data.txns.length],['Fuel sales',money(spend)]].map(x=>`<div class="card"><div class="klabel">${x[0]}</div><div class="kvalue">${x[1]}</div></div>`).join('');document.getElementById('operatorRows').innerHTML=`<tr><td><b>${data.operator.name}</b></td><td>${data.vehicles.length}</td><td>${money(spend)}</td><td>${data.vehicles.length}</td></tr>`}
+function exportCSV(){let rows=[['Date/time','Reference','Vehicle','Driver','Outlet','Fuel','Litres','Rate','Amount','Odometer'],...data.txns.map(t=>[t.time,t.ref,t.vehicle,t.driver,t.outlet,t.fuel,t.litres,t.rate,t.amount,t.odo])];let csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='hp-smartfleet-transactions.csv';a.click();URL.revokeObjectURL(a.href)}
+const demoOutlets=[{name:'HPCL Kashipur Central',area:'Kashipur town corridor',note:'Central demo marker; exact retail outlet location is not verified.'},{name:'HPCL Ramnagar Road',area:'Ramnagar Road side',note:'North-west demo marker; exact retail outlet location is not verified.'},{name:'HPCL Rudrapur Highway',area:'Rudrapur highway side',note:'South-east demo marker; exact retail outlet location is not verified.'}];
+function initMap(){document.getElementById('mapStatus').textContent='Built-in schematic map ready. No external map tiles or device location access required.'}
+function selectOutlet(i){let o=demoOutlets[Number(i)];if(!o)return;document.getElementById('outletJump').value=String(i);document.getElementById('mapDetail').innerHTML='<b>'+o.name+'</b><br>'+o.area+'<br><span class="tiny">'+o.note+'</span><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.name+', '+o.area+', Uttarakhand, India')+'">Search this outlet in Google Maps ↗</a>';document.getElementById('mapStatus').textContent='Selected '+o.name+'. The schematic marker is illustrative; verify the actual outlet before travelling.'}
+function focusOutlet(i){if(i!=='')selectOutlet(i)}
+function showDemoMap(){document.getElementById('outletJump').value='';document.getElementById('mapDetail').innerHTML='<b>Choose a numbered marker</b><br><span class="tiny">Select a pin or use the outlet dropdown to view its details.</span>';document.getElementById('mapStatus').textContent='Schematic map reset. All sample outlet markers are visible.'}
+function goToKashipur(){showDemoMap()}
+function renderOutletList(){document.getElementById('outletList').innerHTML=demoOutlets.map((o,i)=>`<div class="activityitem"><span><b>${o.name}</b><br><span class="tiny">${o.area}</span></span><button class="btn small" onclick="selectOutlet(${i})">View pin</button></div>`).join('')}
+renderOutletList();renderAll();
+</script>
+</body></html>
